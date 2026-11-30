@@ -3,7 +3,7 @@ package Pokemon;
 import ru.ifmo.se.pokemon.*;
 import Move.*;
 
-public class Palkia extends Pokemon {
+final public class Palkia extends Pokemon {
     public Palkia(String name, int level) {
         super(name, level);
         this.setType(Type.WATER);
