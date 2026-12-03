@@ -1,78 +1,88 @@
 @startuml worldLab3
 
-abstract Human {
+abstract BePeople {
+  - String name
+  - Place place
+  + talkTo(bePeople) Dialogue
+  + move(Place place)
+  + action(Action action)
+}
+
+class Human {
   - Place place
   - String name
   - Emotion emotion
-  + talkTo(Human) Dialogue
+  + talkTo(bePeople) Dialogue
   + move(Place place)
   + setEmotion(Emotion emotion)
   + getPlace() Place
   + getName() String
   + getEmotion() Emotion
-}
-
-class Betan 
-class Parents
-class Bosse
-class Baby {
   + hear(Dialogue) boolean
-  + watch(Place place)
-}
-class Pelle
-class Krister
-class Gunilla
-class Guys {
-  + fight()
+  + action(Action action)
 }
 
-interface Place {
-  - String[] canGo
-  + setCanGo(String[] canGo)
-  + getCanGo() String[]
+class Group {
+  - Place place
+  - String name
+  - List<Human> members
+  + talkTo(bePeople) Dialogue
+  + move(Place place)
+  + getPlace() Place
+  + getName() String
+  + action(Action action)
 }
 
-class House
-class BabyRoom
-class Window
-class Kitchen
-class Street
-class Stadion
+BePeople <|-- Human
+BePeople <|-- Group
+
+class Place {
+  - String name
+  - List<Place> placesToGo
+  - List<Action> actions
+  + setPlacesToGo(List<Place> placesToGo)
+  + canGo(Place place) boolean
+  + canDo(Action action) boolean
+}
 
 enum Emotion {
   ANGRY
   BORED
 }
 
-class Dialogue {
-  + canBeHeared() boolean
+Emotion <-- Human
+
+enum Action {
+  WATCH(Place place)
+  OPEN_DOOR(Place door)
 }
 
-Human <|-- Betan
-Human <|-- Krister
-Human <|-- Gunilla
-Human <|-- Pelle
-Human <|-- Guys
-Human <|-- Baby
-Human <|-- Bosse
-Human <|-- Parents
+Action <-- Place
 
-Place <|.. Stadion
-Place <|.. House
-Place <|.. BabyRoom
-Place <|.. Street
-Place <|.. Kitchen
-Place <|.. Window
+class CanNotGoException {
+  - Place from
+  - Place to
+  + getMessage() String
+}
 
-House *-- BabyRoom
-BabyRoom *-- Window
-House *-- Kitchen
-House <-- Street
-Street <-- House
-Street *-- Stadion
-Street <.. Window
+CanNotGoException <.. Place
 
-Dialogue <-- Human
-Emotion <-- Human
+class CanNotDoException {
+  - Place place
+  - Action action
+  + getMessage() String
+}
+
+CanNotDoException <.. Place
+
+Exception <|-- CanNotGoException
+Exception <|-- CanNotDoException
+
+class Dialogue {
+  - List<BePeople> members
+  + canBeHeared(BePeople listener) boolean
+}
+
+Dialogue <-- BePeople
 
 @enduml
