@@ -1,0 +1,51 @@
+schedule:
+  - wednesday:
+      lesson:
+        - programming:
+            online: false
+            teacher: "Gavrilov Anton Valeryevich"
+            room: 1405
+            place: 
+              street: "Kronversky prospekt"
+              building: 49
+              literal: A
+            time:
+              start: 09:50
+              end: 11:20
+
+        -  fundamentals_of_professional_activity:
+            online: false
+            teacher: "Voronina Daria Sergeevna"
+            room: 2112
+            place: 
+              street: "Kronversky prospekt"
+              building: 49
+              literal: "A"
+            time:
+              start: 11:30
+              end: 13:00
+
+        -  fundamentals_of_professional_activity:
+            online: false
+            teacher: "Voronina Daria Sergeevna"
+            room: 2112
+            place: 
+              street: "Kronversky prospekt"
+              building: 49
+              literal: "A"
+            time:
+              start: 13:30
+              end: 15:00
+  - saturday:
+      lesson:
+        - history:
+            online: true
+            teacher: null
+            room: null
+            place: 
+              street: null
+              building: null
+              literal: null
+            time: 
+              start: 20:30
+              end: 22:00

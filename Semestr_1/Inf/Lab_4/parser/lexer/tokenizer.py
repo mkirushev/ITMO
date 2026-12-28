@@ -1,4 +1,4 @@
-from tokens import *
+from .tokens import *
 
 def is_num(txt: str) -> bool:
     for s in txt:
@@ -86,8 +86,4 @@ def printTokens(tokens: list[Token]):
     for token in tokens:
         print(token)
 
-printTokens(tokenize('''field1: "str"
-obj1:
-  field2: 10
-  field3: true
-'''))
+#printTokens(tokenize("true\n"))
