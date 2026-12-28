@@ -124,4 +124,6 @@ class Parser:
 
 
 parser = Parser(tokens)
-print(parser.parse_object(0))
+
+obj = parser.parse_object(0)
+print(obj.to_string(0))
